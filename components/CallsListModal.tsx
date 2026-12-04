@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useId, useState } from "react";
 import { CallRecord } from "@/lib/types";
+import useAccessibleDialog from "./useAccessibleDialog";
 
 interface Props {
   title: string;
@@ -35,29 +36,30 @@ function parseTranscript(transcript: string) {
 
 export default function CallsListModal({ title, calls, onClose }: Props) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  const titleId = useId();
+  const dialogRef = useAccessibleDialog(onClose);
 
   const sorted = [...calls].sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   return (
     <div
       className="overlay-in fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/40 px-4"
+      role="presentation"
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         className="modal-in flex max-h-[80vh] w-full max-w-lg flex-col rounded-2xl border border-border bg-panel p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 className="font-display text-lg font-semibold text-ink">{title}</h2>
+          <h2 id={titleId} className="font-display text-lg font-semibold text-ink">{title}</h2>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close"
             className="shrink-0 rounded-full p-1.5 text-ink-soft transition hover:bg-paper hover:text-ink"
@@ -123,6 +125,7 @@ export default function CallsListModal({ title, calls, onClose }: Props) {
                           </div>
                         ))}
                         <button
+                          type="button"
                           onClick={() => setExpandedId(null)}
                           className="mt-1 text-xs font-medium text-navy hover:underline"
                         >
@@ -133,6 +136,7 @@ export default function CallsListModal({ title, calls, onClose }: Props) {
                       <div className="mt-1 flex items-start justify-between gap-2">
                         <p className="line-clamp-2 text-xs text-ink-soft">{c.transcript}</p>
                         <button
+                          type="button"
                           onClick={() => setExpandedId(c.id)}
                           className="shrink-0 text-xs font-medium text-navy hover:underline"
                         >

@@ -134,8 +134,9 @@ export default function DashboardLayout({
               type="button"
               onClick={() => setSwitcherOpen((v) => !v)}
               aria-expanded={switcherOpen}
-              aria-haspopup="listbox"
-              className="flex w-full items-center justify-between rounded-md bg-[#1E40AF] px-3 py-2.5 text-left transition hover:bg-[#2563EB]"
+              aria-haspopup="true"
+              aria-controls="business-switcher-options"
+              className="flex min-h-11 w-full items-center justify-between rounded-md bg-[#1E40AF] px-3 py-2.5 text-left transition hover:bg-[#2563EB]"
             >
               <span className="min-w-0">
                 <span className="block text-[11px] text-white/65">
@@ -162,20 +163,21 @@ export default function DashboardLayout({
             </button>
             {switcherOpen && (
               <div
-                role="listbox"
+                id="business-switcher-options"
+                role="group"
+                aria-label="Practice options"
                 className="absolute left-0 right-0 top-full z-30 mt-1 rounded-md border border-border bg-panel p-1 text-ink shadow-lg"
               >
                 {businesses.map((b) => (
                   <button
                     key={b.id}
                     type="button"
-                    role="option"
-                    aria-selected={b.id === activeBusiness?.id}
+                    aria-pressed={b.id === activeBusiness?.id}
                     onClick={() => {
                       setActiveBusinessId(b.id);
                       setSwitcherOpen(false);
                     }}
-                    className="block w-full rounded px-3 py-2 text-left text-[13px] hover:bg-paper"
+                    className="block min-h-11 w-full rounded px-3 py-2 text-left text-[13px] hover:bg-paper"
                   >
                     {b.name}
                   </button>
@@ -186,7 +188,7 @@ export default function DashboardLayout({
                     setSwitcherOpen(false);
                     setShowCreateBusiness(true);
                   }}
-                  className="mt-1 block w-full rounded border-t border-border px-3 py-2 text-left text-[13px] font-medium text-amber-deep hover:bg-paper"
+                  className="mt-1 block min-h-11 w-full rounded border-t border-border px-3 py-2 text-left text-[13px] font-medium text-amber-deep hover:bg-paper"
                 >
                   Add a practice
                 </button>
@@ -215,7 +217,7 @@ export default function DashboardLayout({
                       key={item.href}
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative flex shrink-0 items-center gap-3 rounded-md px-3 py-2 text-[14px] transition md:w-full ${
+                      className={`relative flex min-h-11 shrink-0 items-center gap-3 rounded-md px-3 py-2 text-[14px] transition md:w-full ${
                         active
                           ? "bg-white/15 font-medium text-white"
                           : "text-white/80 hover:bg-white/10 hover:text-white"
@@ -257,7 +259,11 @@ export default function DashboardLayout({
         </div>
       </aside>
 
-      <main className="mx-auto w-full max-w-[1120px] min-w-0 flex-1 px-4 py-7 sm:px-8 sm:py-10 lg:px-12">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1120px] min-w-0 flex-1 px-4 py-7 sm:px-8 sm:py-10 lg:px-12"
+      >
         {children}
         <div className="mt-10 border-t border-border pt-4 md:hidden">
           <button

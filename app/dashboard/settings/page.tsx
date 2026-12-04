@@ -227,8 +227,9 @@ export default function SettingsPage() {
 
       <div className="mt-6 space-y-4 rounded-[22px] border border-border bg-panel p-6 shadow-[0_20px_45px_-30px_rgba(30,39,64,0.35)]">
         <div>
-          <label className={labelClass}>Business name</label>
+          <label htmlFor="settings-business-name" className={labelClass}>Business name</label>
           <input
+            id="settings-business-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             disabled={!isOwner}
@@ -236,8 +237,9 @@ export default function SettingsPage() {
           />
         </div>
         <div>
-          <label className={labelClass}>Industry</label>
+          <label htmlFor="settings-business-industry" className={labelClass}>Industry</label>
           <input
+            id="settings-business-industry"
             value={industry}
             onChange={(e) => setIndustry(e.target.value)}
             disabled={!isOwner}
@@ -246,8 +248,9 @@ export default function SettingsPage() {
           />
         </div>
         <div>
-          <label className={labelClass}>Phone number</label>
+          <label htmlFor="settings-business-phone" className={labelClass}>Phone number</label>
           <input
+            id="settings-business-phone"
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
             disabled={!isOwner}
@@ -259,8 +262,9 @@ export default function SettingsPage() {
           </p>
         </div>
         <div>
-          <label className={labelClass}>Address</label>
+          <label htmlFor="settings-business-address" className={labelClass}>Address</label>
           <input
+            id="settings-business-address"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             disabled={!isOwner}
@@ -268,8 +272,12 @@ export default function SettingsPage() {
           />
         </div>
         <div>
-          <label className={labelClass}>Business hours</label>
-          <BusinessHoursEditor value={hours} onChange={setHours} disabled={!isOwner} />
+          <p id="settings-business-hours-label" className={labelClass}>
+            Business hours
+          </p>
+          <div role="group" aria-labelledby="settings-business-hours-label">
+            <BusinessHoursEditor value={hours} onChange={setHours} disabled={!isOwner} />
+          </div>
         </div>
 
         {isOwner && (

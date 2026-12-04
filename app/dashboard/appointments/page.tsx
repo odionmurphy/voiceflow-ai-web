@@ -139,11 +139,12 @@ export default function AppointmentsPage() {
       {showForm && (
         <form
           onSubmit={handleBook}
-          className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-border bg-panel p-5 sm:grid-cols-3"
+          className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-border bg-panel p-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">Customer</label>
+            <label htmlFor="booking-customer" className="mb-1.5 block text-sm font-medium text-ink-soft">Customer</label>
             <select
+              id="booking-customer"
               required
               value={customerId}
               onChange={(e) => setCustomerId(e.target.value)}
@@ -160,10 +161,11 @@ export default function AppointmentsPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+            <label htmlFor="booking-service" className="mb-1.5 block text-sm font-medium text-ink-soft">
               Service (optional)
             </label>
             <select
+              id="booking-service"
               value={serviceName}
               onChange={(e) => setServiceName(e.target.value)}
               className="w-full rounded-lg border border-border px-3 py-2 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10"
@@ -177,10 +179,11 @@ export default function AppointmentsPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+            <label htmlFor="booking-staff" className="mb-1.5 block text-sm font-medium text-ink-soft">
               Staff (optional)
             </label>
             <select
+              id="booking-staff"
               value={staffId}
               onChange={(e) => setStaffId(e.target.value)}
               className="w-full rounded-lg border border-border px-3 py-2 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10"
@@ -194,8 +197,9 @@ export default function AppointmentsPage() {
             </select>
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">Date</label>
+            <label htmlFor="booking-date" className="mb-1.5 block text-sm font-medium text-ink-soft">Date</label>
             <input
+              id="booking-date"
               required
               type="date"
               value={date}
@@ -204,22 +208,23 @@ export default function AppointmentsPage() {
             />
           </div>
 
-          <div className="sm:col-span-3">
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+          <div className="sm:col-span-2 lg:col-span-3">
+            <span id="available-times-label" className="mb-1.5 block text-sm font-medium text-ink-soft">
               Available times
-            </label>
+            </span>
             {slotsLoading ? (
               <p className="text-sm text-ink-soft">Loading slots...</p>
             ) : slots.length === 0 ? (
               <p className="text-sm text-ink-soft">No open slots this day.</p>
             ) : (
-              <div className="flex flex-wrap gap-2">
+              <div role="group" aria-labelledby="available-times-label" className="flex flex-wrap gap-2">
                 {slots.map((slot) => (
                   <button
                     key={slot}
                     type="button"
+                    aria-pressed={selectedSlot === slot}
                     onClick={() => setSelectedSlot(slot)}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
+                    className={`min-h-11 rounded-full border px-3 py-1.5 text-xs font-medium ${
                       selectedSlot === slot
                         ? "border-navy bg-navy text-white"
                         : "border-border text-ink hover:border-navy"
@@ -235,8 +240,8 @@ export default function AppointmentsPage() {
             )}
           </div>
 
-          {error && <p className="sm:col-span-3 text-sm text-red">{error}</p>}
-          <div className="sm:col-span-3">
+          {error && <p role="alert" className="sm:col-span-2 lg:col-span-3 text-sm text-red">{error}</p>}
+          <div className="sm:col-span-2 lg:col-span-3">
             <button
               type="submit"
               disabled={submitting || !customerId || !selectedSlot}

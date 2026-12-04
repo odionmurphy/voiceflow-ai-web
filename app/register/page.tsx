@@ -61,26 +61,32 @@ export default function RegisterPage() {
         </div>
 
         {/* Right panel: form */}
-        <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex min-h-screen flex-col items-center justify-center px-6 py-16"
+        >
           <div className="w-full max-w-sm">
             <Link href="/" className="mb-8 flex items-center gap-2 lg:hidden">
               <span className="pulse-dot h-2 w-2 rounded-full bg-amber text-amber" />
               <span className="font-display text-base font-semibold">Praxisline AI</span>
             </Link>
 
-            <h2 className="font-display text-2xl font-semibold text-ink">Create your account</h2>
+            <h1 className="font-display text-2xl font-semibold text-ink">Create your account</h1>
             <p className="mt-1 text-sm text-ink-soft">
               Set up your dashboard login — you&apos;ll add your business next.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+                <label htmlFor="register-name" className="mb-1.5 block text-sm font-medium text-ink-soft">
                   Full name
                 </label>
                 <input
+                  id="register-name"
                   type="text"
                   required
+                  autoComplete="name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className="w-full rounded-lg border border-border bg-panel px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10"
@@ -88,12 +94,14 @@ export default function RegisterPage() {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+                <label htmlFor="register-email" className="mb-1.5 block text-sm font-medium text-ink-soft">
                   Email
                 </label>
                 <input
+                  id="register-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-lg border border-border bg-panel px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10"
@@ -101,13 +109,15 @@ export default function RegisterPage() {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+                <label htmlFor="register-password" className="mb-1.5 block text-sm font-medium text-ink-soft">
                   Password
                 </label>
                 <input
+                  id="register-password"
                   type="password"
                   required
                   minLength={8}
+                  autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full rounded-lg border border-border bg-panel px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10"
@@ -116,7 +126,7 @@ export default function RegisterPage() {
               </div>
 
               {error && (
-                <p className="rounded-lg bg-red-soft px-3.5 py-2.5 text-sm text-red">
+                <p role="alert" className="rounded-lg bg-red-soft px-3.5 py-2.5 text-sm text-red">
                   {error}
                 </p>
               )}
@@ -149,8 +159,8 @@ export default function RegisterPage() {
               .
             </p>
           </div>
+        </main>
         </div>
-      </div>
 
       <Footer />
     </div>

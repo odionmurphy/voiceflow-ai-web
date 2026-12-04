@@ -35,8 +35,8 @@ export default function BusinessHoursEditor({ value, onChange, disabled }: Props
         const hours = value[key];
         const open = !!hours;
         return (
-          <div key={key} className="flex items-center gap-3 text-sm">
-            <label className="flex w-32 shrink-0 items-center gap-2 text-ink">
+          <div key={key} className="flex flex-wrap items-center gap-3 text-sm">
+            <label className="flex min-h-11 w-32 shrink-0 items-center gap-2 text-ink">
               <input
                 type="checkbox"
                 checked={open}
@@ -48,19 +48,21 @@ export default function BusinessHoursEditor({ value, onChange, disabled }: Props
             {open ? (
               <div className="flex items-center gap-2">
                 <input
+                  aria-label={`${label} opening time`}
                   type="time"
                   value={hours[0]}
                   disabled={disabled}
                   onChange={(e) => setTime(key, 0, e.target.value)}
-                  className="rounded-lg border border-border px-2 py-1 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 disabled:opacity-60"
+                  className="min-h-11 rounded-lg border border-border px-2 py-1 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 disabled:opacity-60"
                 />
                 <span className="text-ink-soft">to</span>
                 <input
+                  aria-label={`${label} closing time`}
                   type="time"
                   value={hours[1]}
                   disabled={disabled}
                   onChange={(e) => setTime(key, 1, e.target.value)}
-                  className="rounded-lg border border-border px-2 py-1 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 disabled:opacity-60"
+                  className="min-h-11 rounded-lg border border-border px-2 py-1 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10 disabled:opacity-60"
                 />
               </div>
             ) : (

@@ -318,7 +318,7 @@ export default async function FeatureDetailPage({
       translate="no"
     >
       <header>
-        <nav className="wrap">
+        <nav className="wrap" aria-label="Primary navigation">
           <Link className="logo" href="/">
             <BrandMark />
             WellSpring.AI
@@ -336,7 +336,7 @@ export default async function FeatureDetailPage({
         </nav>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="feature-hero">
           <div className="wrap feature-hero-grid">
             <div className="feature-copy">

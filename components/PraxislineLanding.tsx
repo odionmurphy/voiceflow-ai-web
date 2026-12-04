@@ -1,8 +1,10 @@
 "use client";
 import Industries from "@/components/Industries";
 import BrandMark from "@/components/BrandMark";
-import { useEffect, useState } from "react";
+import CookieConsent from "@/components/CookieConsent";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { CONSENT_SETTINGS_EVENT } from "@/lib/consent";
 
 type Lang = "de" | "en";
 
@@ -316,7 +318,14 @@ const de = {
     explore: "WellSpring.AI",
     legal: "Rechtliches",
     contact: "Kontakt",
-    contactNote: "Sie haben Fragen? Schreiben Sie uns oder vereinbaren Sie ein unverbindliches Gespräch.",
+    name: "Ihr Name",
+    emailLabel: "E-Mail-Adresse",
+    message: "Ihre Nachricht",
+    sendMessage: "E-Mail vorbereiten",
+    formNote: "Ihr E-Mail-Programm öffnet sich mit der Nachricht. Sie wird nicht über diese Website gesendet.",
+    nameValidation: "Bitte geben Sie mindestens zwei Zeichen ein.",
+    messageValidation: "Bitte schreiben Sie mindestens zehn Zeichen.",
+    settings: "Cookie-Einstellungen",
     privacy: "Datenschutz",
     terms: "Nutzungsbedingungen",
     impressum: "Impressum",
@@ -562,7 +571,14 @@ const en: Copy = {
     explore: "WellSpring.AI",
     legal: "Legal",
     contact: "Contact",
-    contactNote: "Questions about WellSpring.AI? Email us or arrange an introductory call.",
+    name: "Your name",
+    emailLabel: "Email address",
+    message: "Your message",
+    sendMessage: "Prepare email",
+    formNote: "Your email app will open with your message. It is not sent through this website.",
+    nameValidation: "Please enter at least two characters.",
+    messageValidation: "Please enter at least ten characters.",
+    settings: "Cookie settings",
     privacy: "Privacy policy",
     terms: "Terms of service",
     impressum: "Imprint",
@@ -936,7 +952,48 @@ function PromptPlayground({ lang }: { lang: Lang }) {
 
 export default function PraxislineLanding() {
   const [lang, setLang] = useLang();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const c = COPY[lang];
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
+
+  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const nameField = form.querySelector<HTMLInputElement>('[name="name"]');
+    const messageField =
+      form.querySelector<HTMLTextAreaElement>('[name="message"]');
+    if (!nameField || !messageField) return;
+
+    nameField.setCustomValidity(
+      nameField.value.trim().length < 2 ? c.footer.nameValidation : "",
+    );
+    messageField.setCustomValidity(
+      messageField.value.trim().length < 10
+        ? c.footer.messageValidation
+        : "",
+    );
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const name = String(data.get("name")).trim();
+    const email = String(data.get("email")).trim();
+    const message = String(data.get("message")).trim();
+    const subject =
+      lang === "de"
+        ? `Anfrage von ${name} über WellSpring.AI`
+        : `Enquiry from ${name} via WellSpring.AI`;
+    const body = `Name: ${name}\n${lang === "de" ? "E-Mail" : "Email"}: ${email}\n\n${message}`;
+
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
 
   return (
     <div
@@ -946,16 +1003,51 @@ export default function PraxislineLanding() {
       translate="no"
     >
       <header>
-        <nav className="wrap">
-          <div className="logo">
+        <nav className="wrap" aria-label="Primary navigation">
+          <a className="logo" href="#top" aria-label="WellSpring.AI home">
             <BrandMark />
             WellSpring.AI
-          </div>
-          <div className="nav-links">
-            <a href="#problem">{c.nav.why}</a>
-            <a href="#demo">{c.nav.demo}</a>
-            <a href="#funktionen">{c.nav.features}</a>
-            <a href="#preise">{c.nav.pricing}</a>
+          </a>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-controls="primary-navigation"
+            aria-expanded={mobileMenuOpen}
+            aria-label={
+              mobileMenuOpen
+                ? lang === "de"
+                  ? "Menü schließen"
+                  : "Close menu"
+                : lang === "de"
+                  ? "Menü öffnen"
+                  : "Open menu"
+            }
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {mobileMenuOpen ? (
+                <path d="m6 6 12 12M18 6 6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+          <div
+            id="primary-navigation"
+            className={`nav-links${mobileMenuOpen ? " is-open" : ""}`}
+          >
+            <a href="#problem" onClick={() => setMobileMenuOpen(false)}>
+              {c.nav.why}
+            </a>
+            <a href="#demo" onClick={() => setMobileMenuOpen(false)}>
+              {c.nav.demo}
+            </a>
+            <a href="#funktionen" onClick={() => setMobileMenuOpen(false)}>
+              {c.nav.features}
+            </a>
+            <a href="#preise" onClick={() => setMobileMenuOpen(false)}>
+              {c.nav.pricing}
+            </a>
             <div className="wsx-lang" role="group" aria-label="Language">
               <button
                 type="button"
@@ -972,15 +1064,21 @@ export default function PraxislineLanding() {
                 EN
               </button>
             </div>
-            <Link href="/login">{c.nav.login}</Link>
-            <a className="nav-cta" href={BOOKING_URL}>
+            <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
+              {c.nav.login}
+            </Link>
+            <a
+              className="nav-cta"
+              href={BOOKING_URL}
+              onClick={() => setMobileMenuOpen(false)}
+            >
               {c.nav.cta}
             </a>
           </div>
         </nav>
       </header>
 
-      <section className="hero">
+      <section className="hero" id="main-content" tabIndex={-1}>
         <div className="wrap hero-grid">
           <div>
             <div className="eyebrow">{c.hero.eyebrow}</div>
@@ -1176,17 +1274,67 @@ export default function PraxislineLanding() {
       <section className="final">
         <div className="wrap">
           <div className="final-panel">
-            <div className="final-eyebrow">{c.final.eyebrow}</div>
-            <h2>{c.final.title}</h2>
-            <p>{c.final.text}</p>
-            <div className="final-actions">
-              <a className="final-primary" href={BOOKING_URL}>
-                {c.final.cta}
-                <span aria-hidden="true">→</span>
-              </a>
-              <a className="final-secondary" href="#handy">
-                {c.final.secondary}
-              </a>
+            <div className="final-copy">
+              <div className="final-eyebrow">{c.final.eyebrow}</div>
+              <h2>{c.final.title}</h2>
+              <p>{c.final.text}</p>
+              <div className="final-actions">
+                <a className="final-primary" href={BOOKING_URL}>
+                  {c.final.cta}
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a className="final-secondary" href="#handy">
+                  {c.final.secondary}
+                </a>
+              </div>
+            </div>
+            <div className="final-contact">
+              <h3 id="contact-form-title">{c.footer.contact}</h3>
+              <form
+                className="wsx-contact-form"
+                aria-labelledby="contact-form-title"
+                onSubmit={handleContactSubmit}
+              >
+                <label>
+                  <span>{c.footer.name}</span>
+                  <input
+                    autoComplete="name"
+                    maxLength={100}
+                    minLength={2}
+                    name="name"
+                    onInput={(event) =>
+                      event.currentTarget.setCustomValidity("")
+                    }
+                    pattern=".*\S.*"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>{c.footer.emailLabel}</span>
+                  <input
+                    autoComplete="email"
+                    maxLength={254}
+                    name="email"
+                    required
+                    type="email"
+                  />
+                </label>
+                <label>
+                  <span>{c.footer.message}</span>
+                  <textarea
+                    maxLength={1000}
+                    minLength={10}
+                    name="message"
+                    onInput={(event) =>
+                      event.currentTarget.setCustomValidity("")
+                    }
+                    required
+                    rows={3}
+                  />
+                </label>
+                <p className="wsx-contact-note">{c.footer.formNote}</p>
+                <button type="submit">{c.footer.sendMessage}</button>
+              </form>
             </div>
           </div>
         </div>
@@ -1220,7 +1368,6 @@ export default function PraxislineLanding() {
           </div>
           <div className="foot-column foot-contact">
             <h3>{c.footer.contact}</h3>
-            <p>{c.footer.contactNote}</p>
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <a href={BOOKING_URL}>{c.final.cta}</a>
             <span>{c.footer.where}</span>
@@ -1228,11 +1375,22 @@ export default function PraxislineLanding() {
         </div>
         <div className="wrap foot-bottom">
           <span>&copy; {new Date().getFullYear()} WellSpring.AI</span>
-          <a href="#top">
-            {lang === "de" ? "Zurück nach oben ↑" : "Back to top ↑"}
-          </a>
+          <div className="foot-actions">
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new Event(CONSENT_SETTINGS_EVENT))
+              }
+            >
+              {c.footer.settings}
+            </button>
+            <a href="#top">
+              {lang === "de" ? "Zurück nach oben ↑" : "Back to top ↑"}
+            </a>
+          </div>
         </div>
       </footer>
+      <CookieConsent lang={lang} />
     </div>
   );
 }

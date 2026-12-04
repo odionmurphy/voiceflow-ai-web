@@ -34,6 +34,20 @@ For production, set `NEXT_PUBLIC_API_URL` in the hosting provider to the public
 HTTPS URL of the backend API, for example
 `https://your-backend.example.com/api`. Do not use `localhost` in production.
 
+The supplied GA4 Measurement ID (`G-F68S6KL9HY`) is configured by default.
+To use a different ID, set `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` in `.env.local` and
+in the Vercel project's Environment Variables; setting it to an empty value
+disables analytics. The GA tag loads only after a visitor accepts all cookies;
+dashboard, login, and registration routes are excluded. Consent mode grants
+analytics storage only after acceptance; advertising storage remains denied.
+This direct GA4 setup does not require Google Tag Manager. Avoid installing the
+same GA4 tag through GTM as well, or page views may be counted twice.
+
+Vercel provisions and renews TLS certificates for configured domains and
+redirects HTTP traffic to HTTPS. Add the custom domain under the project's
+**Settings → Domains** and complete the DNS verification. The production app
+also sends an HSTS header after a secure request.
+
 Run it:
 ```bash
 npm run dev

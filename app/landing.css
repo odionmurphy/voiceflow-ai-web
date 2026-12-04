@@ -961,12 +961,17 @@ html {
   text-align: center;
 }
 .praxisline-landing .final-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
   max-width: 1035px;
   margin: 0 auto;
   padding: 58px 40px;
   border-radius: 22px;
   background: linear-gradient(112deg, #14213a 0%, #1d4ed8 52%, #55a2ff 100%);
   box-shadow: 0 24px 54px rgba(37, 99, 235, 0.2);
+  text-align: left;
 }
 .praxisline-landing .final-eyebrow {
   display: inline-flex;
@@ -983,20 +988,32 @@ html {
 .praxisline-landing .final h2 {
   color: #fff;
   font-size: clamp(32px, 4vw, 48px);
-  max-width: 790px;
-  margin: 0 auto 14px;
+  max-width: 560px;
+  margin: 0 0 14px;
   line-height: 1.12;
 }
 .praxisline-landing .final p {
   color: rgba(255, 255, 255, 0.78);
-  max-width: 590px;
-  margin: 0 auto 27px;
+  max-width: 48ch;
+  margin: 0 0 27px;
   font-size: 15px;
   line-height: 1.6;
 }
+.praxisline-landing .final-contact h3 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 20px;
+  font-weight: 650;
+}
+.praxisline-landing .final-contact .wsx-contact-note {
+  max-width: none;
+  margin: 0;
+  font-size: 11px;
+}
 .praxisline-landing .final-actions {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
@@ -1120,6 +1137,17 @@ html {
   color: #d7c8ff;
 }
 @media (max-width: 850px) {
+  .praxisline-landing .final-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .praxisline-landing .final-copy {
+    max-width: 620px;
+  }
+  .praxisline-landing .final-contact {
+    width: 100%;
+    max-width: 560px;
+  }
   .praxisline-landing .foot-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px;

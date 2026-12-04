@@ -8,7 +8,7 @@ export default function TermsPage() {
   const updated = "July 16, 2026";
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl px-6 py-16">
       <Link href="/" className="text-sm font-medium text-navy hover:underline">
         &larr; Back to Praxisline AI
       </Link>
@@ -120,6 +120,6 @@ export default function TermsPage() {
           </p>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

@@ -294,13 +294,14 @@ export default function AISettingsPage() {
       )}
 
       <fieldset disabled={!isOwner || Boolean(settingsError)} className="m-0 mt-6 space-y-6 border-0 p-0">
+        <legend className="sr-only">AI settings</legend>
         <SectionCard
           icon="🎙️"
           title="Choose your AI receptionist's personality"
           description="Pick the conversational style that feels right for your practice."
         >
           <div
-            role="radiogroup"
+            role="group"
             aria-label="Receptionist personality"
             className="grid gap-3 sm:grid-cols-2"
           >
@@ -325,8 +326,7 @@ export default function AISettingsPage() {
                   )}
                   <button
                     type="button"
-                    role="radio"
-                    aria-checked={selected}
+                    aria-pressed={selected}
                     onClick={() => setVoiceId(personality.id)}
                     className="w-full pr-7 text-left"
                   >
@@ -363,8 +363,9 @@ export default function AISettingsPage() {
           <div className="grid gap-4 sm:grid-cols-[1fr_1.4fr]">
             <div className="space-y-4">
               <div>
-                <label className={labelClass}>Assistant name</label>
+                <label htmlFor="assistant-name" className={labelClass}>Assistant name</label>
                 <input
+                  id="assistant-name"
                   value={assistantName}
                   onChange={(e) => setAssistantName(e.target.value)}
                   className={`${inputClass} w-full`}
@@ -372,8 +373,9 @@ export default function AISettingsPage() {
                 />
               </div>
               <div>
-                <label className={labelClass}>Language</label>
+                <label htmlFor="assistant-language" className={labelClass}>Language</label>
                 <select
+                  id="assistant-language"
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
                   className={`${inputClass} w-full`}
@@ -389,8 +391,9 @@ export default function AISettingsPage() {
                 </p>
               </div>
               <div>
-                <label className={labelClass}>Greeting</label>
+                <label htmlFor="assistant-greeting" className={labelClass}>Greeting</label>
                 <textarea
+                  id="assistant-greeting"
                   value={greeting}
                   onChange={(e) => setGreeting(e.target.value)}
                   rows={4}
@@ -401,7 +404,7 @@ export default function AISettingsPage() {
             </div>
 
             <div>
-              <label className={labelClass}>Preview</label>
+              <p className={labelClass}>Preview</p>
               <div className="flex h-[calc(100%-22px)] min-h-[132px] flex-col justify-between rounded-lg border border-amber/20 bg-navy-deep p-4">
                 <div className="flex items-center gap-2">
                   <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal text-signal" />
@@ -476,29 +479,34 @@ export default function AISettingsPage() {
             {services.map((s, i) => (
               <div
                 key={i}
-                className="flex items-center gap-2 rounded-lg border border-border bg-paper/60 p-2.5"
+                className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-paper/60 p-2.5"
               >
                 <input
+                  aria-label={`Service ${i + 1} name`}
                   value={s.name}
                   onChange={(e) => updateService(i, "name", e.target.value)}
                   placeholder="Service name"
-                  className={`${inputClass} flex-1 bg-panel`}
+                  className={`${inputClass} min-w-full bg-panel sm:min-w-0 sm:flex-1`}
                 />
                 <input
+                  aria-label={`Service ${i + 1} duration in minutes`}
                   value={s.durationMinutes}
                   onChange={(e) => updateService(i, "durationMinutes", e.target.value)}
                   placeholder="Min"
-                  className={`${inputClass} w-20 bg-panel`}
+                  className={`${inputClass} w-24 bg-panel`}
                 />
                 <input
+                  aria-label={`Service ${i + 1} price`}
                   value={s.price}
                   onChange={(e) => updateService(i, "price", e.target.value)}
                   placeholder="€"
-                  className={`${inputClass} w-20 bg-panel`}
+                  className={`${inputClass} w-24 bg-panel`}
                 />
                 <button
+                  type="button"
+                  aria-label={`Remove service ${i + 1}`}
                   onClick={() => removeService(i)}
-                  className="px-2 text-sm font-medium text-red hover:underline"
+                  className="min-h-11 px-2 text-sm font-medium text-red hover:underline"
                 >
                   Remove
                 </button>
@@ -526,6 +534,7 @@ export default function AISettingsPage() {
                     Q
                   </span>
                   <input
+                    aria-label={`FAQ ${i + 1} question`}
                     value={f.question}
                     onChange={(e) => updateFaq(i, "question", e.target.value)}
                     placeholder="Question"
@@ -537,6 +546,7 @@ export default function AISettingsPage() {
                     A
                   </span>
                   <input
+                    aria-label={`FAQ ${i + 1} answer`}
                     value={f.answer}
                     onChange={(e) => updateFaq(i, "answer", e.target.value)}
                     placeholder="Answer"
@@ -544,8 +554,10 @@ export default function AISettingsPage() {
                   />
                 </div>
                 <button
+                  type="button"
+                  aria-label={`Remove FAQ ${i + 1}`}
                   onClick={() => removeFaq(i)}
-                  className="mt-2 ml-7 text-xs font-medium text-red hover:underline"
+                  className="mt-2 ml-7 min-h-11 px-2 text-xs font-medium text-red hover:underline"
                 >
                   Remove
                 </button>
@@ -555,28 +567,34 @@ export default function AISettingsPage() {
         </SectionCard>
 
         <SectionCard icon="📋" title="Booking rules" description="Guardrails your AI follows when booking">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className={labelClass}>Min notice (hrs)</label>
+              <label htmlFor="booking-min-notice" className={labelClass}>Min notice (hrs)</label>
               <input
+                id="booking-min-notice"
                 value={minNoticeHours}
                 onChange={(e) => setMinNoticeHours(e.target.value)}
+                inputMode="numeric"
                 className={`${inputClass} w-full`}
               />
             </div>
             <div>
-              <label className={labelClass}>Buffer (min)</label>
+              <label htmlFor="booking-buffer" className={labelClass}>Buffer (min)</label>
               <input
+                id="booking-buffer"
                 value={bufferMinutes}
                 onChange={(e) => setBufferMinutes(e.target.value)}
+                inputMode="numeric"
                 className={`${inputClass} w-full`}
               />
             </div>
             <div>
-              <label className={labelClass}>Max/day</label>
+              <label htmlFor="booking-max-per-day" className={labelClass}>Max/day</label>
               <input
+                id="booking-max-per-day"
                 value={maxPerDay}
                 onChange={(e) => setMaxPerDay(e.target.value)}
+                inputMode="numeric"
                 className={`${inputClass} w-full`}
               />
             </div>
@@ -590,8 +608,9 @@ export default function AISettingsPage() {
         >
           <div className="space-y-4">
             <div>
-              <label className={labelClass}>Forwarding number (emergencies)</label>
+              <label htmlFor="forwarding-number" className={labelClass}>Forwarding number (emergencies)</label>
               <input
+                id="forwarding-number"
                 value={forwardingNumber}
                 onChange={(e) => setForwardingNumber(e.target.value)}
                 className={`${inputClass} w-full`}
@@ -599,19 +618,22 @@ export default function AISettingsPage() {
               />
             </div>
             <div>
-              <label className={labelClass}>
+              <label htmlFor="notify-email" className={labelClass}>
                 Notify email (call summaries and website enquiries)
               </label>
               <input
+                id="notify-email"
                 value={notifyEmail}
                 onChange={(e) => setNotifyEmail(e.target.value)}
+                type="email"
                 className={`${inputClass} w-full`}
                 placeholder="you@example.com"
               />
             </div>
             <div>
-              <label className={labelClass}>Privacy policy URL</label>
+              <label htmlFor="privacy-policy-url" className={labelClass}>Privacy policy URL</label>
               <input
+                id="privacy-policy-url"
                 value={privacyPolicyUrl}
                 onChange={(e) => setPrivacyPolicyUrl(e.target.value)}
                 className={`${inputClass} w-full`}

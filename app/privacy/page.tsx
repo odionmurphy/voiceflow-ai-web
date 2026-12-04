@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   const updated = "July 16, 2026";
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl px-6 py-16">
       <Link href="/" className="text-sm font-medium text-navy hover:underline">
         &larr; Back to Praxisline AI
       </Link>
@@ -50,6 +50,16 @@ export default function PrivacyPage() {
             <li>
               <strong className="text-ink">Billing data:</strong> subscription plan and status. Full payment card
               details are handled entirely by Stripe and never touch our servers.
+            </li>
+            <li>
+              <strong className="text-ink">Website preferences:</strong> the public site stores your language
+              preference and cookie choice in your browser&apos;s local storage. This lets the site remember your
+              selections between visits.
+            </li>
+            <li>
+              <strong className="text-ink">Optional analytics:</strong> Google Analytics loads only after you
+              choose to accept all cookies and is not loaded when you choose necessary storage only. We send
+              page views for public pages only; dashboard, login, and registration pages are excluded.
             </li>
           </ul>
         </section>
@@ -139,6 +149,6 @@ export default function PrivacyPage() {
           </p>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

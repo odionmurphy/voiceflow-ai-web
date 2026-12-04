@@ -78,12 +78,14 @@ export default function CustomersPage() {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-border bg-panel p-5 sm:grid-cols-3"
+          className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-border bg-panel p-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">Full name</label>
+            <label htmlFor="customer-name" className="mb-1.5 block text-sm font-medium text-ink-soft">Full name</label>
             <input
+              id="customer-name"
               required
+              autoComplete="name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               className="w-full rounded-lg border border-border px-3 py-2 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10"
@@ -91,11 +93,13 @@ export default function CustomersPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+            <label htmlFor="customer-phone" className="mb-1.5 block text-sm font-medium text-ink-soft">
               Phone number
             </label>
             <input
+              id="customer-phone"
               required
+              autoComplete="tel"
               value={phoneNumber}
               onChange={(e) => setPhoneNumber(e.target.value)}
               className="w-full rounded-lg border border-border px-3 py-2 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10"
@@ -103,19 +107,21 @@ export default function CustomersPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+            <label htmlFor="customer-email" className="mb-1.5 block text-sm font-medium text-ink-soft">
               Email (optional)
             </label>
             <input
+              id="customer-email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-lg border border-border px-3 py-2 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10"
               placeholder="jane@example.com"
             />
           </div>
-          {error && <p className="sm:col-span-3 text-sm text-red">{error}</p>}
-          <div className="sm:col-span-3">
+          {error && <p role="alert" className="sm:col-span-2 lg:col-span-3 text-sm text-red">{error}</p>}
+          <div className="sm:col-span-2 lg:col-span-3">
             <button
               type="submit"
               disabled={submitting}

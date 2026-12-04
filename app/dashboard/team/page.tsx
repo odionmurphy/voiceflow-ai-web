@@ -90,15 +90,17 @@ export default function TeamPage() {
       {isOwner && (
         <form
           onSubmit={handleAdd}
-          className="mt-5 flex items-end gap-3 rounded-[22px] border border-border bg-panel p-5 shadow-[0_20px_45px_-30px_rgba(30,39,64,0.35)]"
+          className="mt-5 flex flex-col items-stretch gap-3 rounded-[22px] border border-border bg-panel p-5 shadow-[0_20px_45px_-30px_rgba(30,39,64,0.35)] sm:flex-row sm:items-end"
         >
           <div className="flex-1">
-            <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+            <label htmlFor="team-member-email" className="mb-1.5 block text-sm font-medium text-ink-soft">
               Add team member by email
             </label>
             <input
+              id="team-member-email"
               required
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="teammate@example.com"
@@ -111,25 +113,25 @@ export default function TeamPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-deep disabled:opacity-60"
+            className="min-h-11 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-deep disabled:opacity-60"
           >
             {submitting ? "Adding..." : "Add as staff"}
           </button>
         </form>
       )}
-      {error && <p className="mt-2 text-sm text-red">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-red">{error}</p>}
 
-      <div className="mt-6 overflow-hidden rounded-[22px] border border-border bg-panel shadow-[0_20px_45px_-30px_rgba(30,39,64,0.35)]">
+      <div className="mt-6 overflow-x-auto rounded-[22px] border border-border bg-panel shadow-[0_20px_45px_-30px_rgba(30,39,64,0.35)]">
         {loading ? (
           <p className="p-5 text-sm text-ink-soft">Loading...</p>
         ) : (
-          <table className="w-full text-sm">
+          <table aria-label="Team members" className="w-full min-w-[600px] text-sm">
             <thead>
               <tr className="border-b border-border bg-paper text-left text-xs font-medium uppercase tracking-wide text-ink-soft">
                 <th className="px-5 py-3">Name</th>
                 <th className="px-5 py-3">Email</th>
                 <th className="px-5 py-3">Role</th>
-                <th className="px-5 py-3"></th>
+                <th scope="col" aria-label="Actions" className="px-5 py-3"></th>
               </tr>
             </thead>
             <tbody>

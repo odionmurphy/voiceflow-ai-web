@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Appointment } from "@/lib/types";
 import {
   cancelAppointment,
@@ -9,6 +9,7 @@ import {
   updateAppointment,
 } from "@/lib/records-api";
 import { useBusiness } from "@/lib/business-context";
+import useAccessibleDialog from "./useAccessibleDialog";
 
 interface Props {
   appointment: Appointment;
@@ -58,6 +59,8 @@ export default function AppointmentDetailModal({
   onRemoved,
   onRescheduled,
 }: Props) {
+  const titleId = useId();
+  const dialogRef = useAccessibleDialog(onClose);
   const { activeBusiness } = useBusiness();
   const isOwner = activeBusiness?.role === "owner";
   const timeZone = activeBusiness?.timezone;
@@ -76,14 +79,6 @@ export default function AppointmentDetailModal({
       new Date(appointment.start_time).getTime()) /
       60000,
   );
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
 
   useEffect(() => {
     if (!rescheduling || !activeBusiness) return;
@@ -139,15 +134,21 @@ export default function AppointmentDetailModal({
   return (
     <div
       className="overlay-in fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/40 px-4"
+      role="presentation"
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         className="modal-in w-full max-w-md rounded-2xl border border-border bg-panel p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h2 className="truncate font-display text-lg font-semibold text-ink">
+            <h2 id={titleId} className="truncate font-display text-lg font-semibold text-ink">
               {appointment.customer_name ?? "Unknown customer"}
             </h2>
             {appointment.customer_phone && (
@@ -157,6 +158,7 @@ export default function AppointmentDetailModal({
             )}
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close"
             className="shrink-0 rounded-full p-1.5 text-ink-soft transition hover:bg-paper hover:text-ink"
@@ -220,10 +222,11 @@ export default function AppointmentDetailModal({
         {appointment.status !== "cancelled" && rescheduling && (
           <div className="mt-4 space-y-3 border-t border-border pt-4 text-sm">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-soft">
+              <label htmlFor="reschedule-date" className="mb-1.5 block text-xs font-medium text-ink-soft">
                 New date
               </label>
               <input
+                id="reschedule-date"
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
@@ -231,21 +234,22 @@ export default function AppointmentDetailModal({
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-soft">
+              <span id="reschedule-times-label" className="mb-1.5 block text-xs font-medium text-ink-soft">
                 Available times
-              </label>
+              </span>
               {slotsLoading ? (
                 <p className="text-sm text-ink-soft">Loading slots...</p>
               ) : slots.length === 0 ? (
                 <p className="text-sm text-ink-soft">No open slots this day.</p>
               ) : (
-                <div className="flex flex-wrap gap-2">
+                <div role="group" aria-labelledby="reschedule-times-label" className="flex flex-wrap gap-2">
                   {slots.map((slot) => (
                     <button
                       key={slot}
                       type="button"
+                      aria-pressed={selectedSlot === slot}
                       onClick={() => setSelectedSlot(slot)}
-                      className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
+                      className={`min-h-11 rounded-full border px-3 py-1.5 text-xs font-medium ${
                         selectedSlot === slot
                           ? "border-navy bg-navy text-white"
                           : "border-border text-ink hover:border-navy"

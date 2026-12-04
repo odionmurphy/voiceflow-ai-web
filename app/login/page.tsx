@@ -63,7 +63,11 @@ export default function LoginPage() {
         </div>
 
         {/* Right panel: form */}
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFF] px-6 py-16">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFF] px-6 py-16"
+        >
           <div className="w-full max-w-sm">
             <Link href="/" className="mb-8 flex items-center gap-2 lg:hidden">
               <BrandMark />
@@ -72,9 +76,9 @@ export default function LoginPage() {
               </span>
             </Link>
 
-            <h2 className="font-display text-2xl font-semibold text-ink">
+            <h1 className="font-display text-2xl font-semibold text-ink">
               Sign in
-            </h2>
+            </h1>
             <p className="mt-1 text-sm text-ink-soft">
               Welcome back — manage your business dashboard.
             </p>
@@ -85,12 +89,14 @@ export default function LoginPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+                <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-ink-soft">
                   Email
                 </label>
                 <input
+                  id="login-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-lg border border-border bg-panel px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/10"
@@ -98,12 +104,14 @@ export default function LoginPage() {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
+                <label htmlFor="login-password" className="mb-1.5 block text-sm font-medium text-ink-soft">
                   Password
                 </label>
                 <input
+                  id="login-password"
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full rounded-lg border border-border bg-panel px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/10"
@@ -112,7 +120,7 @@ export default function LoginPage() {
               </div>
 
               {error && (
-                <p className="rounded-lg bg-red-soft px-3.5 py-2.5 text-sm text-red">
+                <p role="alert" className="rounded-lg bg-red-soft px-3.5 py-2.5 text-sm text-red">
                   {error}
                 </p>
               )}
@@ -136,8 +144,8 @@ export default function LoginPage() {
               </Link>
             </p>
           </div>
+        </main>
         </div>
-      </div>
 
       <Footer />
     </div>

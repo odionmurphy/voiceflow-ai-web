@@ -3,6 +3,20 @@ import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    if (process.env.NODE_ENV !== "production") return [];
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000",
+          },
+        ],
+      },
+    ];
+  },
   // Pin the project root to this folder. The parent directory has its own
   // package-lock.json, which made Next treat the whole monorepo as the root.
   turbopack: { root: path.join(__dirname) },

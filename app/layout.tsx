@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { BusinessProvider } from "@/lib/business-context";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export const metadata: Metadata = {
   title: "WellSpring.AI — Business Dashboard",
@@ -22,9 +23,13 @@ export default function RootLayout({
         className="min-h-full bg-paper text-ink antialiased"
         suppressHydrationWarning
       >
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
         <AuthProvider>
           <BusinessProvider>{children}</BusinessProvider>
         </AuthProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   );

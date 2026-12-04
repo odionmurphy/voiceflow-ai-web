@@ -10,7 +10,7 @@ export const metadata = {
 // value below with your real details before launch.
 export default function ImpressumPage() {
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
+    <main id="main-content" tabIndex={-1} className="mx-auto max-w-2xl px-6 py-16">
       <Link href="/" className="text-sm font-medium text-navy hover:underline">
         &larr; Back to Praxisline AI
       </Link>
@@ -108,6 +108,6 @@ export default function ImpressumPage() {
           </p>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useId, useState } from "react";
 import { Customer } from "@/lib/types";
 import { updateCustomer, deleteCustomer } from "@/lib/records-api";
 import { ApiError } from "@/lib/api";
 import { useBusiness } from "@/lib/business-context";
+import useAccessibleDialog from "./useAccessibleDialog";
 
 interface Props {
   customer: Customer;
@@ -13,6 +14,8 @@ interface Props {
 }
 
 export default function CustomerDetailModal({ customer, onClose, onChanged }: Props) {
+  const titleId = useId();
+  const dialogRef = useAccessibleDialog(onClose);
   const { activeBusiness } = useBusiness();
   const isOwner = activeBusiness?.role === "owner";
   const [editing, setEditing] = useState(false);
@@ -23,14 +26,6 @@ export default function CustomerDetailModal({ customer, onClose, onChanged }: Pr
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -66,17 +61,24 @@ export default function CustomerDetailModal({ customer, onClose, onChanged }: Pr
   return (
     <div
       className="overlay-in fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/40 px-4"
+      role="presentation"
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         className="modal-in w-full max-w-md rounded-2xl border border-border bg-panel p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 className="truncate font-display text-lg font-semibold text-ink">
+          <h2 id={titleId} className="truncate font-display text-lg font-semibold text-ink">
             {editing ? "Edit customer" : customer.full_name}
           </h2>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close"
             className="shrink-0 rounded-full p-1.5 text-ink-soft transition hover:bg-paper hover:text-ink"
@@ -88,8 +90,9 @@ export default function CustomerDetailModal({ customer, onClose, onChanged }: Pr
         {editing ? (
           <form onSubmit={handleSave} className="mt-4 space-y-3 text-sm">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-soft">Full name</label>
+              <label htmlFor="edit-customer-name" className="mb-1.5 block text-xs font-medium text-ink-soft">Full name</label>
               <input
+                id="edit-customer-name"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -97,8 +100,9 @@ export default function CustomerDetailModal({ customer, onClose, onChanged }: Pr
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-soft">Phone number</label>
+              <label htmlFor="edit-customer-phone" className="mb-1.5 block text-xs font-medium text-ink-soft">Phone number</label>
               <input
+                id="edit-customer-phone"
                 required
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
@@ -106,10 +110,11 @@ export default function CustomerDetailModal({ customer, onClose, onChanged }: Pr
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-soft">
+              <label htmlFor="edit-customer-email" className="mb-1.5 block text-xs font-medium text-ink-soft">
                 Email (optional)
               </label>
               <input
+                id="edit-customer-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -117,17 +122,18 @@ export default function CustomerDetailModal({ customer, onClose, onChanged }: Pr
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-ink-soft">
+              <label htmlFor="edit-customer-notes" className="mb-1.5 block text-xs font-medium text-ink-soft">
                 Notes (optional)
               </label>
               <textarea
+                id="edit-customer-notes"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
                 className="w-full rounded-lg border border-border px-3 py-2 text-sm text-ink outline-none focus:border-navy focus:ring-2 focus:ring-navy/10"
               />
             </div>
-            {error && <p className="text-sm text-red">{error}</p>}
+            {error && <p role="alert" className="text-sm text-red">{error}</p>}
             <div className="flex gap-2 pt-1">
               <button
                 type="button"
