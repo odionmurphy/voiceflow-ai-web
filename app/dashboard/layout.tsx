@@ -1,5 +1,5 @@
 "use client";
-
+import LoadingMark from "@/components/LoadingMark";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -114,16 +114,8 @@ export default function DashboardLayout({
     return () => window.removeEventListener("keydown", onKey);
   }, [switcherOpen]);
 
-  if (authLoading || !user) {
-    return (
-      <div className="dashboard-shell flex min-h-screen items-center justify-center bg-paper">
-        <div
-          className="h-6 w-6 animate-spin rounded-full border-2 border-amber border-t-transparent"
-          role="status"
-          aria-label="Loading"
-        />
-      </div>
-    );
+    if (authLoading || !user) {
+    return <LoadingMark />;
   }
 
   return (
