@@ -19,20 +19,18 @@ const FEATURE_SLUGS = [
   "privacy-and-security",
 ] as const;
 
-/* Background images for the first three problem cards (unchanged from the old page). */
+/* Editorial photography for the missed-call scenarios. */
 const PROBLEM_MEDIA = [
-  "linear-gradient(135deg, rgba(241,235,220,1) 0%, rgba(221,150,51,0.08) 60%), url(https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=60)",
-  "linear-gradient(135deg, rgba(241,235,220,1) 0%, rgba(30,78,89,0.05) 60%), url(https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=800&q=60)",
-  "linear-gradient(135deg, rgba(241,235,220,1) 0%, rgba(110,143,115,0.06) 60%), url(https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=60)",
+  "url(https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80)",
+  "url(https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80)",
+  "url(https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80)",
+  "url(https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80)",
 ];
-const FEATURE_ICONS = ["🕐", "🗣️", "📆", "📊", "↩️", "🔒"];
 const PROMPT_EXAMPLES: {
-  icon: string;
   label: Record<Lang, string>;
   prompt: Record<Lang, string>;
 }[] = [
   {
-    icon: "⌁",
     label: { de: "Sanitär", en: "Plumbing" },
     prompt: {
       de: "Wenn jemand einen Wasserschaden meldet, frage zuerst, ob das Wasser abgestellt ist.\n\nNotiere die Adresse, das betroffene Zimmer und eine Rückrufnummer. Bei einem aktiven Leck markiere den Anruf als dringend.\n\nBiete anschließend den frühesten verfügbaren Termin an.",
@@ -40,7 +38,6 @@ const PROMPT_EXAMPLES: {
     },
   },
   {
-    icon: "◇",
     label: { de: "Heizung & Klima", en: "HVAC" },
     prompt: {
       de: "Wenn die Heizung oder Klimaanlage ausgefallen ist, frage nach dem betroffenen Gerät und der Temperatur im Gebäude.\n\nBei extremen Temperaturen oder gefährdeten Personen informiere das Team sofort.\n\nErfasse Adresse und bevorzugte Rückrufzeit.",
@@ -48,7 +45,6 @@ const PROMPT_EXAMPLES: {
     },
   },
   {
-    icon: "✚",
     label: { de: "Zahnarztpraxis", en: "Dental" },
     prompt: {
       de: "Frage neue Patienten, welchen Zahnversicherungstarif sie haben.\n\nVersprich niemals eine Kostenübernahme. Notiere den Tarif und sage, dass unser Team den Versicherungsschutz prüft.\n\nBiete danach den nächsten freien Termin an und sende den Buchungslink.",
@@ -56,7 +52,6 @@ const PROMPT_EXAMPLES: {
     },
   },
   {
-    icon: "§",
     label: { de: "Kanzlei", en: "Law office" },
     prompt: {
       de: "Frage nach dem Anliegen und den Namen aller beteiligten Personen oder Unternehmen.\n\nGib keine Rechtsberatung und verspreche keine Ergebnisse. Weise darauf hin, dass das Team zuerst eine Interessenkollision prüft.\n\nErfasse die beste Rückrufzeit.",
@@ -64,7 +59,6 @@ const PROMPT_EXAMPLES: {
     },
   },
   {
-    icon: "⌂",
     label: { de: "Dachdecker", en: "Roofing" },
     prompt: {
       de: "Bei einem Sturmschaden frage, ob Wasser eindringt und ob der Bereich sicher betreten werden kann.\n\nNotiere Adresse, Art des Schadens und eine Rückrufnummer. Bitte um Fotos, falls dies gefahrlos möglich ist.\n\nLeite dringende Schäden sofort ans Team weiter.",
@@ -72,7 +66,6 @@ const PROMPT_EXAMPLES: {
     },
   },
   {
-    icon: "⌖",
     label: { de: "Immobilien", en: "Real estate" },
     prompt: {
       de: "Frage nach dem Objekt oder der Anzeige, für die sich der Anrufer interessiert.\n\nErfasse den gewünschten Besichtigungstermin und die bevorzugte Kontaktmethode. Beantworte Fragen sachlich anhand der freigegebenen Objektdaten.\n\nLeite offene Fragen ans Team weiter.",
@@ -790,6 +783,18 @@ function PhoneDemo({ c }: { c: Copy }) {
       aria-label={`${p.notifTitle}: ${p.notifBody}`}
     >
       <div className="wsx-island" aria-hidden="true" />
+      <div className="wsx-statusbar" aria-hidden="true">
+        <span>{shown === "lock" ? p.lockTime : "14:34"}</span>
+        <div>
+          <svg viewBox="0 0 18 12">
+            <path d="M1 10V8M5 10V6M9 10V4M13 10V2" />
+          </svg>
+          <svg viewBox="0 0 16 12">
+            <path d="M1.5 4.5a9 9 0 0 1 13 0M4 7a5.5 5.5 0 0 1 8 0M7 9.5a2 2 0 0 1 2 0" />
+          </svg>
+          <span className="wsx-battery" />
+        </div>
+      </div>
       {shown === "lock" ? (
         <div className="wsx-lock" key="lock" aria-hidden="true">
           <span className="wsx-lock-day">{p.lockDay}</span>
@@ -909,7 +914,6 @@ function PromptPlayground({ lang }: { lang: Lang }) {
                 key={item.label.en}
                 onClick={() => setActive(index)}
               >
-                <span aria-hidden="true">{item.icon}</span>
                 {item.label[lang]}
               </button>
             ))}
@@ -940,7 +944,6 @@ function PromptPlayground({ lang }: { lang: Lang }) {
               )}
             </div>
             <div className="prompt-helper">
-              <span aria-hidden="true">ⓘ</span>
               {copy.helper}
             </div>
           </div>
@@ -1039,9 +1042,6 @@ export default function PraxislineLanding() {
             <a href="#problem" onClick={() => setMobileMenuOpen(false)}>
               {c.nav.why}
             </a>
-            <a href="#demo" onClick={() => setMobileMenuOpen(false)}>
-              {c.nav.demo}
-            </a>
             <a href="#funktionen" onClick={() => setMobileMenuOpen(false)}>
               {c.nav.features}
             </a>
@@ -1116,34 +1116,19 @@ export default function PraxislineLanding() {
       <section id="problem">
         <div className="wrap">
           <div className="problem-head">
-            <div className="eyebrow">{c.problem.eyebrow}</div>
             <h2>{c.problem.title}</h2>
           </div>
           <div className="card-grid">
             {c.problem.cards.map((card, i) => (
               <div className="p-card" key={card.t}>
-                {i < 3 ? (
-                  <div
-                    className="p-card-media"
-                    style={{
-                      background: PROBLEM_MEDIA[i],
-                      backgroundSize: "cover",
-                    }}
-                  />
-                ) : (
-                  <div className="ic">📋</div>
-                )}
-                {i < 3 ? (
-                  <div className="p-card-content">
-                    <h3>{card.t}</h3>
-                    <p>{card.d}</p>
-                  </div>
-                ) : (
-                  <>
-                    <h3>{card.t}</h3>
-                    <p>{card.d}</p>
-                  </>
-                )}
+                <div
+                  className="p-card-media"
+                  style={{ backgroundImage: PROBLEM_MEDIA[i] }}
+                />
+                <div className="p-card-content">
+                  <h3>{card.t}</h3>
+                  <p>{card.d}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -1154,12 +1139,13 @@ export default function PraxislineLanding() {
 
       <section className="how">
         <div className="wrap">
-          <div className="eyebrow">{c.how.eyebrow}</div>
           <h2>{c.how.title}</h2>
           <div className="steps">
             {c.how.steps.map((s, i) => (
               <div className="step" key={s.t}>
-                <div className="step-num">{`0${i + 1}`}</div>
+                <span className="step-index" aria-hidden="true">
+                  {`0${i + 1}`}
+                </span>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
               </div>
@@ -1172,7 +1158,6 @@ export default function PraxislineLanding() {
         <div className="wrap wsx-phone-grid">
           <PhoneDemo key={lang} c={c} />
           <div>
-            <div className="eyebrow">{c.phone.eyebrow}</div>
             <h2>{c.phone.title}</h2>
             <p className="wsx-lead">{c.phone.lead}</p>
             <h3 className="wsx-list-title">{c.phone.listTitle}</h3>
@@ -1191,7 +1176,6 @@ export default function PraxislineLanding() {
       <section id="funktionen">
         <div className="wrap">
           <div className="feat-head">
-            <div className="eyebrow">{c.features.eyebrow}</div>
             <h2>{c.features.title}</h2>
           </div>
           <div className="feat-grid">
@@ -1202,9 +1186,6 @@ export default function PraxislineLanding() {
                 key={f.t}
                 aria-label={`${f.t} — ${lang === "de" ? "Mehr erfahren" : "Learn more"}`}
               >
-                <div className="ic" aria-hidden="true">
-                  {FEATURE_ICONS[i]}
-                </div>
                 <h3>{f.t}</h3>
                 <p>{f.d}</p>
                 <span className="feat-link">
@@ -1234,9 +1215,6 @@ export default function PraxislineLanding() {
       <section id="preise" className="pricing">
         <div className="wrap">
           <div className="price-head">
-            <div className="eyebrow" style={{ justifyContent: "center" }}>
-              {c.pricing.eyebrow}
-            </div>
             <h2>{c.pricing.title}</h2>
             <p className="price-intro">{c.pricing.intro}</p>
           </div>

@@ -66,7 +66,7 @@ html {
   padding: 0 32px;
 }
 .praxisline-landing section {
-  padding: 104px 0;
+  padding: 72px 0;
 }
 .praxisline-landing img,
 .praxisline-landing svg {
@@ -402,7 +402,7 @@ html {
 /* ---------- PROBLEM ---------- */
 .praxisline-landing .problem-head {
   max-width: 600px;
-  margin-bottom: 56px;
+  margin-bottom: 32px;
 }
 .praxisline-landing .problem-head h2 {
   font-size: clamp(30px, 3.4vw, 40px);
@@ -442,32 +442,25 @@ html {
 .praxisline-landing .p-card {
   position: relative;
   overflow: hidden;
-  padding: 0; /* media-driven layout */
+  padding: 0;
+  border-radius: 12px;
 }
 .praxisline-landing .p-card-media {
   width: 100%;
-  height: 200px;
+  height: 176px;
   background-color: var(--bone);
   background-size: cover;
   background-position: center;
-  transition:
-    opacity 220ms ease,
-    transform 220ms ease;
+  transition: transform 220ms ease;
 }
 .praxisline-landing .p-card-content {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-  padding: 26px 22px;
-  background: rgba(248, 249, 255, 0.97);
-  opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity 220ms ease,
-    transform 220ms ease;
+  position: relative;
+  display: block;
+  min-height: 168px;
+  padding: 20px 18px 22px;
+  background: var(--card);
+  opacity: 1;
+  transform: none;
 }
 .praxisline-landing .p-card h3 {
   font-size: 18px;
@@ -481,8 +474,7 @@ html {
   transform: translateY(0);
 }
 .praxisline-landing .p-card:hover .p-card-media {
-  opacity: 0.18;
-  transform: scale(1.02);
+  transform: scale(1.025);
 }
 .praxisline-landing .p-card .ic {
   font-size: 24px;
@@ -502,8 +494,23 @@ html {
 
 /* ---------- HOW IT WORKS ---------- */
 .praxisline-landing .how {
-  background: var(--petrol-900);
+  position: relative;
+  overflow: hidden;
+  background: #1a2f55;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--paper-text);
+}
+.praxisline-landing .how::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  bottom: -180px;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
 }
 .praxisline-landing .how .eyebrow {
   color: var(--amber);
@@ -511,13 +518,15 @@ html {
 .praxisline-landing .how h2 {
   color: #fff;
   font-size: clamp(30px, 3.4vw, 40px);
-  max-width: 640px;
+  max-width: 560px;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 .praxisline-landing .steps {
-  margin-top: 60px;
+  margin-top: 42px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0;
+  gap: 28px;
   position: relative;
 }
 @media (max-width: 820px) {
@@ -528,7 +537,23 @@ html {
 }
 .praxisline-landing .step {
   position: relative;
-  padding-right: 36px;
+  min-height: 150px;
+  padding: 20px 24px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+.praxisline-landing .step-index {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  color: #dce5ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 .praxisline-landing .step-num {
   font-family: var(--font-inter), sans-serif;
@@ -538,23 +563,26 @@ html {
 }
 .praxisline-landing .step h3 {
   color: #fff;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 600;
   font-family: var(--font-inter), sans-serif;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .praxisline-landing .step p {
-  color: var(--paper-text-dim);
+  max-width: 32ch;
+  color: rgba(238, 242, 250, 0.78);
   font-size: 14.5px;
   margin: 0;
+  line-height: 1.65;
 }
 .praxisline-landing .step:not(:last-child)::after {
-  content: "→";
+  content: "";
   position: absolute;
-  right: -4px;
-  top: 0;
-  color: var(--line-dark);
-  font-size: 20px;
+  right: -14px;
+  top: -1px;
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 820px) {
   .praxisline-landing .step::after {
@@ -1176,3 +1204,46 @@ html {
     flex-direction: column;
   }
 }
+
+/* Compact section rhythm */
+.praxisline-landing section {
+  padding: 64px 0;
+}
+.praxisline-landing #problem {
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+.praxisline-landing .hero {
+  padding: 72px 0 0;
+}
+.praxisline-landing .hero-grid {
+  padding-bottom: 64px;
+}
+.praxisline-landing .problem-head,
+.praxisline-landing .feat-head,
+.praxisline-landing .demo-head {
+  margin-bottom: 36px;
+}
+.praxisline-landing .steps {
+  margin-top: 40px;
+}
+.praxisline-landing .final {
+  padding: 48px 0 64px;
+}
+@media (max-width: 900px) {
+  .praxisline-landing section {
+    padding: 48px 0;
+  }
+  .praxisline-landing .hero {
+    padding: 56px 0 0;
+  }
+  .praxisline-landing .hero-grid {
+    padding-bottom: 48px;
+  }
+  .praxisline-landing .problem-head,
+  .praxisline-landing .feat-head,
+  .praxisline-landing .demo-head {
+    margin-bottom: 28px;
+  }
+}
+

@@ -8,11 +8,11 @@ interface Props {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-  confirmed: "bg-teal-soft text-teal",
-  cancelled: "bg-red-soft text-red",
-  pending: "bg-amber-soft text-amber-deep",
-  completed: "bg-teal-soft text-teal",
-  no_show: "bg-red-soft text-red",
+  confirmed: "bg-white/15 text-white",
+  cancelled: "bg-white/15 text-white",
+  pending: "bg-white/15 text-white",
+  completed: "bg-white/15 text-white",
+  no_show: "bg-white/15 text-white",
 };
 
 const SOURCE_STYLES: Record<
@@ -20,16 +20,16 @@ const SOURCE_STYLES: Record<
   { className: string; icon: string; label: string }
 > = {
   ai_call: {
-    className: "bg-blue-100 text-blue-700",
+    className: "bg-white/15 text-white",
     icon: "🤖",
     label: "AI call",
   },
   manual: {
-    className: "bg-slate-500/15 text-slate-300",
+    className: "bg-white/15 text-white",
     icon: "✍️",
     label: "Manual",
   },
-  web: { className: "bg-blue-500/15 text-blue-300", icon: "🌐", label: "Web" },
+  web: { className: "bg-white/15 text-white", icon: "🌐", label: "Web" },
 };
 
 export default function AppointmentCard({
@@ -45,29 +45,29 @@ export default function AppointmentCard({
       type="button"
       onClick={onClick}
       style={style}
-      className={`card-in group flex w-full items-center justify-between rounded-xl border border-border bg-panel text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-md ${
+      className={`card-in group flex w-full items-center justify-between rounded-xl border border-navy bg-navy text-left text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-deep hover:shadow-md ${
         compact ? "px-4 py-3" : "p-5"
       }`}
     >
       <div className="flex min-w-0 items-center gap-4">
-        <div className="flex shrink-0 flex-col items-center justify-center rounded-lg bg-paper px-3 py-2 text-center">
-          <span className="font-display text-sm font-semibold text-ink">
+        <div className="flex shrink-0 flex-col items-center justify-center rounded-lg bg-white/10 px-3 py-2 text-center">
+          <span className="font-display text-sm font-semibold text-white">
             {start.toLocaleTimeString([], {
               hour: "2-digit",
               minute: "2-digit",
             })}
           </span>
           {!compact && (
-            <span className="text-[11px] uppercase tracking-wide text-ink-soft">
+            <span className="text-[11px] uppercase tracking-wide text-white/70">
               {start.toLocaleDateString([], { month: "short", day: "numeric" })}
             </span>
           )}
         </div>
         <div className="min-w-0">
-          <p className="truncate font-medium text-ink">
+          <p className="truncate font-medium text-white">
             {appointment.customer_name ?? "Unknown"}
           </p>
-          <p className="truncate text-xs text-ink-soft">
+          <p className="truncate text-xs text-white/75">
             {appointment.service_name ?? "Service TBD"}
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function AppointmentCard({
         >
           {appointment.status}
         </span>
-        <span className="text-ink-soft transition-transform group-hover:translate-x-0.5">
+        <span className="text-white/80 transition-transform group-hover:translate-x-0.5">
           ›
         </span>
       </div>
