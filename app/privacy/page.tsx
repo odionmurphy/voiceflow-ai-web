@@ -33,7 +33,9 @@ export default function PrivacyPage() {
           <ul className="mt-2 list-disc space-y-1.5 pl-5">
             <li>
               <strong className="text-ink">Account data:</strong> name, email, and password (stored as a salted
-              hash, never in plain text) for dashboard login.
+              hash, never in plain text) for dashboard login. We also store the time of your most recent
+              successful sign-in and first/recent authenticated service activity for account support and
+              platform administration.
             </li>
             <li>
               <strong className="text-ink">Business data:</strong> business name, hours, services, and AI
@@ -110,7 +112,9 @@ export default function PrivacyPage() {
           <p className="mt-2">
             Business, customer, and appointment data is retained for as long as your account is active. Call
             transcripts are retained to give you a call history; you can request deletion at any time (see below).
-            If you delete your account, we delete your business data within 30 days, except where we&apos;re
+            An administrator may suspend an account or archive it and its businesses. Archiving retains the data
+            for possible restoration and stops archived business services; it is not a deletion request. If you
+            request account and business data deletion, we delete it within 30 days, except where we&apos;re
             required to retain billing records for tax/legal purposes.
           </p>
         </section>

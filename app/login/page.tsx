@@ -21,8 +21,10 @@ export default function LoginPage() {
     setError(null);
     setSubmitting(true);
     try {
-      await login(email, password);
-      router.replace("/dashboard");
+      const signedInUser = await login(email, password);
+      router.replace(
+        signedInUser.role === "admin" ? "/dashboard/admin" : "/dashboard",
+      );
     } catch (err) {
       setError(
         err instanceof ApiError ? err.message : "Could not sign in. Try again.",

@@ -14,7 +14,7 @@ import * as authApi from "./auth-api";
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<User>;
   register: (
     email: string,
     password: string,
@@ -48,6 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(async (email: string, password: string) => {
     const u = await authApi.login(email, password);
     setUser(u);
+    return u;
   }, []);
 
   const register = useCallback(

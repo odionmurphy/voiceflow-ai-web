@@ -15,7 +15,8 @@ type IconName =
   | "messages"
   | "assistant"
   | "team"
-  | "settings";
+  | "settings"
+  | "admin";
 
 const NAV_GROUPS: {
   items: { href: string; label: string; icon: IconName }[];
@@ -79,6 +80,9 @@ function NavIcon({ name }: { name: IconName }) {
       {name === "settings" && (
         <path d="M5 7h9M18 7h1M5 17h1M10 17h9M16 5v4M8 15v4" />
       )}
+      {name === "admin" && (
+        <path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6l7-3ZM9 12l2 2 4-4" />
+      )}
     </svg>
   );
 }
@@ -100,6 +104,16 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [showCreateBusiness, setShowCreateBusiness] = useState(false);
+  const navGroups =
+    user?.role === "admin"
+      ? [
+          {
+            items: [
+              { href: "/dashboard/admin", label: "Account activity", icon: "admin" as const },
+            ],
+          },
+        ]
+      : NAV_GROUPS;
 
   useEffect(() => {
     if (!authLoading && !user) router.replace("/login");
@@ -129,78 +143,80 @@ export default function DashboardLayout({
             </span>
           </div>
 
-          <div className="relative mb-5">
-            <button
-              type="button"
-              onClick={() => setSwitcherOpen((v) => !v)}
-              aria-expanded={switcherOpen}
-              aria-haspopup="true"
-              aria-controls="business-switcher-options"
-              className="flex min-h-11 w-full items-center justify-between rounded-md bg-[#1E40AF] px-3 py-2.5 text-left transition hover:bg-[#2563EB]"
-            >
-              <span className="min-w-0">
-                <span className="block text-[11px] text-white/65">
-                  Practice
-                </span>
-                <span className="block truncate text-[13px] font-medium">
-                  {bizLoading
-                    ? "Loading…"
-                    : (activeBusiness?.name ?? "Choose a practice")}
-                </span>
-              </span>
-              <svg
-                viewBox="0 0 24 24"
-                className="ml-2 h-4 w-4 shrink-0 text-white/65"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+          {user.role !== "admin" && (
+            <div className="relative mb-5">
+              <button
+                type="button"
+                onClick={() => setSwitcherOpen((v) => !v)}
+                aria-expanded={switcherOpen}
+                aria-haspopup="true"
+                aria-controls="business-switcher-options"
+                className="flex min-h-11 w-full items-center justify-between rounded-md bg-[#1E40AF] px-3 py-2.5 text-left transition hover:bg-[#2563EB]"
               >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            {switcherOpen && (
-              <div
-                id="business-switcher-options"
-                role="group"
-                aria-label="Practice options"
-                className="absolute left-0 right-0 top-full z-30 mt-1 rounded-md border border-border bg-panel p-1 text-ink shadow-lg"
-              >
-                {businesses.map((b) => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    aria-pressed={b.id === activeBusiness?.id}
-                    onClick={() => {
-                      setActiveBusinessId(b.id);
-                      setSwitcherOpen(false);
-                    }}
-                    className="block min-h-11 w-full rounded px-3 py-2 text-left text-[13px] hover:bg-paper"
-                  >
-                    {b.name}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSwitcherOpen(false);
-                    setShowCreateBusiness(true);
-                  }}
-                  className="mt-1 block min-h-11 w-full rounded border-t border-border px-3 py-2 text-left text-[13px] font-medium text-amber-deep hover:bg-paper"
+                <span className="min-w-0">
+                  <span className="block text-[11px] text-white/65">
+                    Practice
+                  </span>
+                  <span className="block truncate text-[13px] font-medium">
+                    {bizLoading
+                      ? "Loading…"
+                      : (activeBusiness?.name ?? "Choose a practice")}
+                  </span>
+                </span>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="ml-2 h-4 w-4 shrink-0 text-white/65"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  Add a practice
-                </button>
-              </div>
-            )}
-          </div>
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              {switcherOpen && (
+                <div
+                  id="business-switcher-options"
+                  role="group"
+                  aria-label="Practice options"
+                  className="absolute left-0 right-0 top-full z-30 mt-1 rounded-md border border-border bg-panel p-1 text-ink shadow-lg"
+                >
+                  {businesses.map((b) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      aria-pressed={b.id === activeBusiness?.id}
+                      onClick={() => {
+                        setActiveBusinessId(b.id);
+                        setSwitcherOpen(false);
+                      }}
+                      className="block min-h-11 w-full rounded px-3 py-2 text-left text-[13px] hover:bg-paper"
+                    >
+                      {b.name}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSwitcherOpen(false);
+                      setShowCreateBusiness(true);
+                    }}
+                    className="mt-1 block min-h-11 w-full rounded border-t border-border px-3 py-2 text-left text-[13px] font-medium text-amber-deep hover:bg-paper"
+                  >
+                    Add a practice
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
           <nav
             aria-label="Main navigation"
             className="flex gap-3 overflow-x-auto pb-1 md:block md:overflow-visible md:pb-0"
           >
-            {NAV_GROUPS.map((group, gi) => (
+            {navGroups.map((group, gi) => (
               <div
                 key={gi}
                 className={`flex gap-1 md:block md:space-y-0.5 ${
@@ -245,6 +261,9 @@ export default function DashboardLayout({
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[12px] text-white/85">{user.email}</p>
+            {user.role === "admin" && (
+              <span className="block text-[11px] text-white/60">Platform administrator</span>
+            )}
             <button
               type="button"
               onClick={() => {

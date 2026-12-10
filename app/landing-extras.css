@@ -788,20 +788,25 @@
   gap: 5px;
   width: 100%;
   color: #d3dae7;
-  font-size: 12px;
+  font-size: 14px;
 }
 .praxisline-landing .wsx-contact-form input,
 .praxisline-landing .wsx-contact-form textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid #dfe5ef;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 8px 9px;
-  color: #fff;
-  font: inherit;
+  background: #fff;
+  padding: 10px 12px;
+  color: #171b26;
+  font: 400 15px/1.5 var(--font-inter), sans-serif;
+}
+.praxisline-landing .wsx-contact-form input::placeholder,
+.praxisline-landing .wsx-contact-form textarea::placeholder {
+  color: #68748e;
 }
 .praxisline-landing .wsx-contact-form textarea {
+  min-height: 112px;
   resize: vertical;
 }
 .praxisline-landing .wsx-contact-form input:focus-visible,

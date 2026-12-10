@@ -37,8 +37,10 @@ export function BusinessProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
-    if (user) refresh();
-    else setLoading(false);
+    queueMicrotask(() => {
+      if (user && user.role !== "admin") refresh();
+      else setLoading(false);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
